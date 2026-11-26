@@ -11,7 +11,7 @@
 
     <link rel="canonical" href="https://vcelkakorektorka.cz/traktaty.html" >
 
-    <link rel="stylesheet" href="styles/style.css?v=20261003-2" >
+    <link rel="stylesheet" href="https://vcelkakorektorka.cz/styles/style.css?v=20261003-2" >
 
     <script type="application/ld+json">
 {
@@ -280,14 +280,14 @@
       content="https://vcelkakorektorka.cz/assets/images/logo-180.png"
     >
 
-    <link rel="icon" type="image/x-icon" href="./assets/images/logo.ico" >
+    <link rel="icon" type="image/x-icon" href="https://vcelkakorektorka.cz/assets/images/logo.ico" >
 
-    <link rel="shortcut icon" href="./assets/images/logo.ico" >
+    <link rel="shortcut icon" href="https://vcelkakorektorka.cz/assets/images/logo.ico" >
 
     <link
       rel="apple-touch-icon"
       sizes="180x180"
-      href="./assets/images/logo-180.png"
+      href="https://vcelkakorektorka.cz/assets/images/logo-180.png"
     >
 
     <meta name="apple-mobile-web-app-title" content="Včelka korektorka" >
@@ -389,18 +389,13 @@
       }
 
       .page-traktaty .edice-vyber__fields {
-        display: flex;
-
-        flex-wrap: wrap;
-
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.8rem;
       }
 
       .page-traktaty .edice-vyber label {
         display: grid;
-
-        flex: 1 1 18rem;
-
         min-width: 0;
 
         gap: 0.42rem;
@@ -534,16 +529,68 @@
         }
       }
 
-      /* Sdílení jednotlivých edic vedle tlačítka Číst. */
+      #pruvodce {
+        scroll-margin-top: calc(var(--header-h, 72px) + 1rem);
+      }
+
+      .page-traktaty .edice-vyber form {
+        font-family: "Roboto", system-ui, sans-serif;
+        text-align: left;
+      }
+
+      .page-traktaty .edice-vyber__advanced {
+        margin-top: 0.85rem;
+      }
+
+      .page-traktaty .edice-vyber__advanced summary {
+        width: fit-content;
+        min-height: 2.75rem;
+        padding-block: 0.55rem;
+        color: #245346;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .page-traktaty .edice-vyber__advanced summary:focus-visible {
+        outline: 3px solid #b28436;
+        outline-offset: 3px;
+      }
+
+      .page-traktaty .edice-vyber__advanced .edice-vyber__fields {
+        margin-top: 0.4rem;
+      }
+
+      .page-traktaty .edice-karta .edice-odkaz {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        color: #5d4426;
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+      }
+
+      @media (max-width: 36rem) {
+        .page-traktaty .edice-vyber__fields {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .page-traktaty .edice-vyber select {
+          font-size: 1rem;
+        }
+      }
+
+      /* Odkazy na četbu a sdílení jednotlivých edic. */
 
       .page-traktaty .edice-karta .edice-tlacitko {
         display: flex;
 
         align-items: center;
 
-        justify-content: space-between;
+        flex-wrap: wrap;
 
-        gap: 0.75rem;
+        gap: 0.35rem 0.65rem;
       }
 
       .page-traktaty .edice-share {
@@ -666,7 +713,7 @@
       <!-- Sekce s edicemi -->
 
       <div class="container dark">
-        <section class="edice-prehled">
+        <section class="edice-prehled" id="pruvodce">
           <h2>Přehled edic</h2>
 
           <div class="edice-vyber" id="edice-vyber" hidden>
@@ -676,13 +723,27 @@
               <h3>Co si přečíst jako první?</h3>
 
               <p>
-                Vyberte si téma, biblickou pasáž, rozsah nebo náročnost. Přehled níže zobrazí edice,
-                které odpovídají vašemu výběru.
+                Začněte otázkou, která vás zajímá, nebo vyberte téma. Výběr
+                můžete upřesnit podle rozsahu, náročnosti a&nbsp;biblické pasáže.
               </p>
             </div>
 
             <form id="edice-filtry" aria-label="Výběr digitální edice">
               <div class="edice-vyber__fields">
+                <label for="filtr-zajem">
+                  Co mě zajímá
+                  <select id="filtr-zajem" name="zajem">
+                    <option value="">Všechny otázky</option>
+                    <option value="zacatek">Chci se seznámit s&nbsp;Chelčickým</option>
+                    <option value="svedomi">Co dělat, když mě tíží svědomí?</option>
+                    <option value="navrat">Jak se vrátit k&nbsp;Bohu?</option>
+                    <option value="klam">Jak poznat náboženský klam?</option>
+                    <option value="kristus">Co znamená následovat Krista?</option>
+                    <option value="jednani">Jak se víra projevuje v&nbsp;jednání?</option>
+                    <option value="zkousky">Jak obstát ve zkouškách?</option>
+                  </select>
+                </label>
+
                 <label for="filtr-tema"
                   >Téma
 
@@ -701,58 +762,63 @@
                   </select>
                 </label>
 
-                <label for="filtr-rozsah"
-                  >Rozsah
-
-                  <select id="filtr-rozsah" name="rozsah">
-                    <option value>Libovolný rozsah</option>
-
-                    <option value="kratke">Krátké</option>
-
-                    <option value="stredni">Střední</option>
-
-                    <option value="delsi">Delší</option>
-                  </select>
-                </label>
-
-                <label for="filtr-narocnost"
-                  >Náročnost
-
-                  <select id="filtr-narocnost" name="narocnost">
-                    <option value>Libovolná náročnost</option>
-
-                    <option value="zacatek">Pro začátek</option>
-
-                    <option value="soustredene">K&nbsp;soustředěnému čtení</option>
-
-                    <option value="narocnejsi">Náročnější</option>
-                  </select>
-                </label>
-                <label for="filtr-pasaz">Biblická pasáž
-                  <select id="filtr-pasaz" name="pasaz">
-                    <option value="">Všechny pasáže</option>
-                    <option value="marnotratny">L 15,11–32 · Podobenství o marnotratném synu</option>
-                    <option value="svedomi">1 J 3,20–21 · Svědomí a důvěra v Boha</option>
-                    <option value="antikrist">1 J 4,5–6 · Duch pravdy a bludu</option>
-                    <option value="veleknez">Žd 4,14–16; 7,24–26 · Kristus náš velekněz</option>
-                    <option value="duchove">1 J 4,1 · Zkoumejte duchy</option>
-                    <option value="pasije">Lk 23,32–33 · Ježíš mezi dvěma zločinci</option>
-                    <option value="ocisteni">J 15,3–4a; 1 J 1,7 · Očištění v Kristu</option>
-                    <option value="zbroj">Ef 6,10–20 · Boží zbroj</option>
-                    <option value="laska">J 14,23 · Láska a zachovávání slova</option>
-                    <option value="blahoslaveni">Mt 5,3–12 ·  Koho Ježíš nazývá šťastným</option>
-                    <option value="sit">Lk 5,4–6 · Zajeď na hlubinu</option>
-                    <option value="pavel">Fp 2,5–7a · Smýšlejte jako Kristus</option>
-                    <option value="blazni">1 K 4,10a · Blázni pro Krista</option>
-</select>
-                </label>
-
               </div>
 
-              <p class="edice-vyber__note">
-                Rozsah vychází z&nbsp;hlavního textu bez poznámek. Náročnost je
-                orientační čtenářské doporučení. Biblické pasáže označují hlavní místa výkladu jednotlivých edic.
-              </p>
+              <details class="edice-vyber__advanced" id="edice-upresnit">
+                <summary>Upřesnit výběr<span id="edice-upresnit-pocet" hidden></span></summary>
+                <div class="edice-vyber__fields">
+                  <label for="filtr-rozsah"
+                    >Rozsah
+
+                    <select id="filtr-rozsah" name="rozsah">
+                      <option value>Libovolný rozsah</option>
+
+                      <option value="kratke">Krátké</option>
+
+                      <option value="stredni">Střední</option>
+
+                      <option value="delsi">Delší</option>
+                    </select>
+                  </label>
+
+                  <label for="filtr-narocnost"
+                    >Náročnost
+
+                    <select id="filtr-narocnost" name="narocnost">
+                      <option value>Libovolná náročnost</option>
+
+                      <option value="zacatek">Pro začátek</option>
+
+                      <option value="soustredene">K&nbsp;soustředěnému čtení</option>
+
+                      <option value="narocnejsi">Náročnější</option>
+                    </select>
+                  </label>
+                  <label for="filtr-pasaz">Biblická pasáž
+                    <select id="filtr-pasaz" name="pasaz">
+                      <option value="">Všechny pasáže</option>
+                      <option value="marnotratny">L 15,11–32 · Podobenství o marnotratném synu</option>
+                      <option value="svedomi">1 J 3,20–21 · Svědomí a důvěra v Boha</option>
+                      <option value="antikrist">1 J 4,5–6 · Duch pravdy a bludu</option>
+                      <option value="veleknez">Žd 4,14–16; 7,24–26 · Kristus náš velekněz</option>
+                      <option value="duchove">1 J 4,1 · Zkoumejte duchy</option>
+                      <option value="pasije">Lk 23,32–33 · Ježíš mezi dvěma zločinci</option>
+                      <option value="ocisteni">J 15,3–4a; 1 J 1,7 · Očištění v Kristu</option>
+                      <option value="zbroj">Ef 6,10–20 · Boží zbroj</option>
+                      <option value="laska">J 14,23 · Láska a zachovávání slova</option>
+                      <option value="blahoslaveni">Mt 5,3–12 ·  Koho Ježíš nazývá šťastným</option>
+                      <option value="sit">Lk 5,4–6 · Zajeď na hlubinu</option>
+                      <option value="pavel">Fp 2,5–7a · Smýšlejte jako Kristus</option>
+                      <option value="blazni">1 K 4,10a · Blázni pro Krista</option>
+                    </select>
+                  </label>
+                </div>
+
+                <p class="edice-vyber__note">
+                  Rozsah vychází z&nbsp;hlavního textu bez poznámek. Náročnost je
+                  orientační čtenářské doporučení. Biblické pasáže označují hlavní místa výkladu jednotlivých edic.
+                </p>
+              </details>
 
               <div class="edice-vyber__status">
                 <output id="edice-pocet" aria-live="polite" aria-atomic="true"
@@ -779,6 +845,7 @@
           <div class="edice-grid">
             <article
               class="edice-karta" data-pasaze="marnotratny"
+              data-zajmy="zacatek svedomi navrat"
               data-temata="vira-spasa"
               data-rozsah="kratke"
               data-narocnost="zacatek"
@@ -802,10 +869,17 @@
               <p class="edice-tlacitko">
                 <a
                   class="button-edice"
-                  href="https://vcelkakorektorka.cz/o-marnotratnem-synu-1/"
-                  aria-label="Číst digitální edici Řeč o marnotratném synu – první kapitola"
+                  href="https://vcelkakorektorka.cz/o-marnotratnem-synu-1/traktat.html"
+                  aria-label="Číst traktát – Řeč o marnotratném synu – první kapitola"
                 >
-                  Číst
+                  Číst traktát
+                </a>
+                <a
+                  class="edice-odkaz"
+                  href="https://vcelkakorektorka.cz/o-marnotratnem-synu-1/"
+                  aria-label="Celá edice – Řeč o marnotratném synu – první kapitola"
+                >
+                  Celá edice
                 </a>
 
                 <button
@@ -836,6 +910,7 @@
 
             <article
               class="edice-karta" data-pasaze="svedomi"
+              data-zajmy="svedomi"
               data-temata="pravda-klam vira-spasa"
               data-rozsah="stredni"
               data-narocnost="soustredene"
@@ -859,10 +934,17 @@
               <p class="edice-tlacitko">
                 <a
                   class="button-edice"
-                  href="https://vcelkakorektorka.cz/o-napominani-srdcem-1/"
-                  aria-label="Číst digitální edici O velmi potřebném a užitečném napomínání vlastním srdcem – první kapitola"
+                  href="https://vcelkakorektorka.cz/o-napominani-srdcem-1/traktat.html"
+                  aria-label="Číst traktát – O velmi potřebném a užitečném napomínání vlastním srdcem – první kapitola"
                 >
-                  Číst
+                  Číst traktát
+                </a>
+                <a
+                  class="edice-odkaz"
+                  href="https://vcelkakorektorka.cz/o-napominani-srdcem-1/"
+                  aria-label="Celá edice – O velmi potřebném a užitečném napomínání vlastním srdcem – první kapitola"
+                >
+                  Celá edice
                 </a>
 
                 <button
@@ -893,6 +975,7 @@
 
             <article
               class="edice-karta" data-pasaze="antikrist"
+              data-zajmy="klam jednani"
               data-temata="pravda-klam zapas-utrpeni"
               data-rozsah="delsi"
               data-narocnost="soustredene"
@@ -918,10 +1001,17 @@
               <p class="edice-tlacitko">
                 <a
                   class="button-edice"
-                  href="https://vcelkakorektorka.cz/znameni-antikrista/"
-                  aria-label="Číst digitální edici Toto jsou znamení antikrista"
+                  href="https://vcelkakorektorka.cz/znameni-antikrista/traktat.html"
+                  aria-label="Číst traktát – Toto jsou znamení antikrista"
                 >
-                  Číst
+                  Číst traktát
+                </a>
+                <a
+                  class="edice-odkaz"
+                  href="https://vcelkakorektorka.cz/znameni-antikrista/"
+                  aria-label="Celá edice – Toto jsou znamení antikrista"
+                >
+                  Celá edice
                 </a>
 
                 <button
@@ -957,6 +1047,7 @@
 
             <article
               class="edice-karta" data-pasaze="veleknez"
+              data-zajmy="kristus klam"
               data-temata="kristus-nasledovani vira-spasa"
               data-rozsah="delsi"
               data-narocnost="soustredene"
@@ -981,10 +1072,17 @@
               <p class="edice-tlacitko">
                 <a
                   class="button-edice"
-                  href="https://vcelkakorektorka.cz/o-nejvyssim-biskupu/"
-                  aria-label="Číst digitální edici O nejvyšším biskupu, Pánu Kristu"
+                  href="https://vcelkakorektorka.cz/o-nejvyssim-biskupu/traktat.html"
+                  aria-label="Číst traktát – O nejvyšším biskupu, Pánu Kristu"
                 >
-                  Číst
+                  Číst traktát
+                </a>
+                <a
+                  class="edice-odkaz"
+                  href="https://vcelkakorektorka.cz/o-nejvyssim-biskupu/"
+                  aria-label="Celá edice – O nejvyšším biskupu, Pánu Kristu"
+                >
+                  Celá edice
                 </a>
 
                 <button
@@ -1020,6 +1118,7 @@
 
             <article
               class="edice-karta" data-pasaze="duchove"
+              data-zajmy="klam"
               data-temata="pravda-klam"
               data-rozsah="stredni"
               data-narocnost="narocnejsi"
@@ -1046,10 +1145,17 @@
               <p class="edice-tlacitko">
                 <a
                   class="button-edice"
-                  href="https://vcelkakorektorka.cz/o-rozlisovani-duchu-1/"
-                  aria-label="Číst digitální edici Řeč o rozlišování duchů na ochranu před klamem – první kapitola"
+                  href="https://vcelkakorektorka.cz/o-rozlisovani-duchu-1/traktat.html"
+                  aria-label="Číst traktát – Řeč o rozlišování duchů na ochranu před klamem – první kapitola"
                 >
-                  Číst
+                  Číst traktát
+                </a>
+                <a
+                  class="edice-odkaz"
+                  href="https://vcelkakorektorka.cz/o-rozlisovani-duchu-1/"
+                  aria-label="Celá edice – Řeč o rozlišování duchů na ochranu před klamem – první kapitola"
+                >
+                  Celá edice
                 </a>
 
                 <button
@@ -1085,6 +1191,7 @@
 
             <article
               class="edice-karta" data-pasaze="pasije"
+              data-zajmy="zkousky kristus"
               data-temata="kristus-nasledovani zapas-utrpeni"
               data-rozsah="delsi"
               data-narocnost="soustredene"
@@ -1109,10 +1216,17 @@
               <p class="edice-tlacitko">
                 <a
                   class="button-edice"
-                  href="https://vcelkakorektorka.cz/vyklad-pasiji-1/"
-                  aria-label="Číst digitální edici Výklad pašijí podle svatého Jana – první kapitola"
+                  href="https://vcelkakorektorka.cz/vyklad-pasiji-1/traktat.html"
+                  aria-label="Číst traktát – Výklad pašijí podle svatého Jana – první kapitola"
                 >
-                  Číst
+                  Číst traktát
+                </a>
+                <a
+                  class="edice-odkaz"
+                  href="https://vcelkakorektorka.cz/vyklad-pasiji-1/"
+                  aria-label="Celá edice – Výklad pašijí podle svatého Jana – první kapitola"
+                >
+                  Celá edice
                 </a>
 
                 <button
@@ -1148,6 +1262,7 @@
 
             <article
               class="edice-karta" data-pasaze="ocisteni"
+              data-zajmy="svedomi navrat zkousky"
               data-temata="vira-spasa"
               data-rozsah="kratke"
               data-narocnost="narocnejsi"
@@ -1171,10 +1286,17 @@
               <p class="edice-tlacitko">
                 <a
                   class="button-edice"
-                  href="https://vcelkakorektorka.cz/o-ocistci-1/"
-                  aria-label="Číst digitální edici O očistci pravém a jistém a nejistém – první kapitola"
+                  href="https://vcelkakorektorka.cz/o-ocistci-1/traktat.html"
+                  aria-label="Číst traktát – O očistci pravém a jistém a nejistém – první kapitola"
                 >
-                  Číst
+                  Číst traktát
+                </a>
+                <a
+                  class="edice-odkaz"
+                  href="https://vcelkakorektorka.cz/o-ocistci-1/"
+                  aria-label="Celá edice – O očistci pravém a jistém a nejistém – první kapitola"
+                >
+                  Celá edice
                 </a>
 
                 <button
@@ -1210,6 +1332,7 @@
 
             <article
               class="edice-karta" data-pasaze="zbroj"
+              data-zajmy="zkousky jednani"
               data-temata="zapas-utrpeni"
               data-rozsah="delsi"
               data-narocnost="soustredene"
@@ -1233,10 +1356,17 @@
               <p class="edice-tlacitko">
                 <a
                   class="button-edice"
-                  href="https://vcelkakorektorka.cz/o-boji-duchovnim-1/"
-                  aria-label="Číst digitální edici O boji duchovním – první kapitola"
+                  href="https://vcelkakorektorka.cz/o-boji-duchovnim-1/traktat.html"
+                  aria-label="Číst traktát – O boji duchovním – první kapitola"
                 >
-                  Číst
+                  Číst traktát
+                </a>
+                <a
+                  class="edice-odkaz"
+                  href="https://vcelkakorektorka.cz/o-boji-duchovnim-1/"
+                  aria-label="Celá edice – O boji duchovním – první kapitola"
+                >
+                  Celá edice
                 </a>
 
                 <button
@@ -1272,6 +1402,7 @@
 
             <article
               class="edice-karta" data-pasaze="sit"
+              data-zajmy="zacatek kristus"
               data-temata="vira-spasa"
               data-rozsah="kratke"
               data-narocnost="zacatek"
@@ -1296,10 +1427,17 @@
               <p class="edice-tlacitko">
                 <a
                   class="button-edice"
-                  href="https://vcelkakorektorka.cz/sit-viry-1/"
-                  aria-label="Číst digitální edici Síť víry – první kapitola"
+                  href="https://vcelkakorektorka.cz/sit-viry-1/traktat.html"
+                  aria-label="Číst traktát – Síť víry – první kapitola"
                 >
-                  Číst
+                  Číst traktát
+                </a>
+                <a
+                  class="edice-odkaz"
+                  href="https://vcelkakorektorka.cz/sit-viry-1/"
+                  aria-label="Celá edice – Síť víry – první kapitola"
+                >
+                  Celá edice
                 </a>
 
                 <button
@@ -1335,6 +1473,7 @@
 
             <article
               class="edice-karta" data-pasaze="pavel"
+              data-zajmy="zacatek kristus jednani"
               data-temata="kristus-nasledovani"
               data-rozsah="kratke"
               data-narocnost="zacatek"
@@ -1358,10 +1497,17 @@
               <p class="edice-tlacitko">
                 <a
                   class="button-edice"
-                  href="https://vcelkakorektorka.cz/vyklad-na-rec-pavla/"
-                  aria-label="Číst digitální edici Výklad na řeč svatého Pavla"
+                  href="https://vcelkakorektorka.cz/vyklad-na-rec-pavla/traktat.html"
+                  aria-label="Číst traktát – Výklad na řeč svatého Pavla"
                 >
-                  Číst
+                  Číst traktát
+                </a>
+                <a
+                  class="edice-odkaz"
+                  href="https://vcelkakorektorka.cz/vyklad-na-rec-pavla/"
+                  aria-label="Celá edice – Výklad na řeč svatého Pavla"
+                >
+                  Celá edice
                 </a>
 
                 <button
@@ -1397,6 +1543,7 @@
 
             <article
               class="edice-karta" data-pasaze="blazni"
+              data-zajmy="kristus jednani"
               data-temata="pravda-klam kristus-nasledovani"
               data-rozsah="kratke"
               data-narocnost="narocnejsi"
@@ -1420,10 +1567,17 @@
               <p class="edice-tlacitko">
                 <a
                   class="button-edice"
-                  href="https://vcelkakorektorka.cz/o-blaznech-pro-krista/"
-                  aria-label="Číst digitální edici My blázni pro Krista"
+                  href="https://vcelkakorektorka.cz/o-blaznech-pro-krista/traktat.html"
+                  aria-label="Číst traktát – My blázni pro Krista"
                 >
-                  Číst
+                  Číst traktát
+                </a>
+                <a
+                  class="edice-odkaz"
+                  href="https://vcelkakorektorka.cz/o-blaznech-pro-krista/"
+                  aria-label="Celá edice – My blázni pro Krista"
+                >
+                  Celá edice
                 </a>
 
                 <button
@@ -1459,6 +1613,7 @@
 
             <article
               class="edice-karta" data-pasaze="laska blahoslaveni"
+              data-zajmy="jednani kristus"
               data-temata="kristus-nasledovani"
               data-rozsah="stredni"
               data-narocnost="soustredene"
@@ -1482,10 +1637,17 @@
               <p class="edice-tlacitko">
                 <a
                   class="button-edice"
-                  href="https://vcelkakorektorka.cz/o-milovani-boha/"
-                  aria-label="Číst digitální edici Řeč o milování Boha – první část"
+                  href="https://vcelkakorektorka.cz/o-milovani-boha/traktat.html"
+                  aria-label="Číst traktát – Řeč o milování Boha – první část"
                 >
-                  Číst
+                  Číst traktát
+                </a>
+                <a
+                  class="edice-odkaz"
+                  href="https://vcelkakorektorka.cz/o-milovani-boha/"
+                  aria-label="Celá edice – Řeč o milování Boha – první část"
+                >
+                  Celá edice
                 </a>
 
                 <button
@@ -1556,7 +1718,7 @@
             </p>
 
             <p class="edice-tlacitko">
-              <a class="button-edice" href="./citaty-petra-chelcickeho.html">
+              <a class="button-edice" href="https://vcelkakorektorka.cz/citaty-petra-chelcickeho.html">
                 Prohlédnout citáty →
               </a>
             </p>
@@ -1567,76 +1729,117 @@
 
     <footer>
       <p>
-        <a href="ochrana-soukromi.html">Zásady ochrany soukromí</a>
+        <a href="https://vcelkakorektorka.cz/ochrana-soukromi.html">Zásady ochrany soukromí</a>
       </p>
     </footer>
 
     <script>
       (() => {
         const panel = document.getElementById("edice-vyber");
-
         const form = document.getElementById("edice-filtry");
-
         const count = document.getElementById("edice-pocet");
-
         const empty = document.getElementById("edice-bez-vysledku");
-
         const reset = document.getElementById("edice-reset");
-
+        const advanced = document.getElementById("edice-upresnit");
+        const advancedCount = document.getElementById("edice-upresnit-pocet");
         const coming = document.querySelector(".edice-karta--pripravuje-se");
-
-        const cards = [
-          ...document.querySelectorAll(
-            ".edice-grid > .edice-karta[data-temata]",
-          ),
-        ];
+        const cards = [...document.querySelectorAll(".edice-grid > .edice-karta[data-temata]")];
 
         if (!panel || !form || !cards.length) return;
 
-        panel.hidden = false;
+        const selects = [...form.querySelectorAll("select[name]")];
+        const advancedSelects = [...advanced.querySelectorAll("select[name]")];
+        const compact = window.matchMedia("(max-width: 850px)");
+        const editions = cards.map((card) => ({
+          card,
+          themes: card.dataset.temata.split(/\s+/),
+          interests: (card.dataset.zajmy || "").split(/\s+/),
+          passages: (card.dataset.pasaze || "").split(/\s+/),
+        }));
+
+        function readAddress() {
+          const params = new URLSearchParams(window.location.search);
+
+          for (const select of selects) {
+            const value = params.get(select.name) || "";
+            select.value = [...select.options].some((option) => option.value === value)
+              ? value
+              : "";
+          }
+        }
+
+        function writeAddress() {
+          if (window.location.protocol === "file:") return;
+
+          const url = new URL(window.location.href);
+
+          for (const { name, value } of selects) {
+            if (value) {
+              url.searchParams.set(name, value);
+            } else {
+              url.searchParams.delete(name);
+            }
+          }
+
+          if (url.href !== window.location.href) {
+            window.history.replaceState(window.history.state, "", url);
+          }
+        }
+
+        function fitAdvancedFilters() {
+          advanced.open = !compact.matches || advancedSelects.some((select) => select.value);
+        }
 
         function filterCards() {
-          const theme = form.elements.tema.value;
-
-          const length = form.elements.rozsah.value;
-
-          const difficulty = form.elements.narocnost.value;
-
-          const passage = form.elements.pasaz.value;
-          const active = Boolean(theme || length || difficulty || passage);
-
+          const { zajem, tema, rozsah, narocnost, pasaz } = form.elements;
+          const active = selects.some((select) => select.value);
           let visible = 0;
 
-          for (const card of cards) {
-            const themes = card.dataset.temata.split(" ");
-
+          for (const { card, themes, interests, passages } of editions) {
             const matches =
-              (!theme || themes.includes(theme)) &&
-              (!length || card.dataset.rozsah === length) &&
-              (!difficulty || card.dataset.narocnost === difficulty) &&
-              (!passage || (card.dataset.pasaze || "").split(" ").includes(passage));
+              (!zajem.value || interests.includes(zajem.value)) &&
+              (!tema.value || themes.includes(tema.value)) &&
+              (!rozsah.value || card.dataset.rozsah === rozsah.value) &&
+              (!narocnost.value || card.dataset.narocnost === narocnost.value) &&
+              (!pasaz.value || passages.includes(pasaz.value));
 
             card.hidden = !matches;
-
             if (matches) visible++;
           }
 
-          count.textContent = `Zobrazeno ${visible} z ${cards.length} edic`;
-
+          count.textContent = `Zobrazeno ${visible} z ${cards.length} edic`;
           empty.hidden = visible !== 0;
-
           if (coming) coming.hidden = active;
-
           reset.disabled = !active;
+
+          const chosen = advancedSelects.filter((select) => select.value).length;
+          advancedCount.textContent = ` (${chosen})`;
+          advancedCount.hidden = chosen === 0;
         }
 
-        form.addEventListener("change", filterCards);
+        function applyFilters() {
+          filterCards();
+          writeAddress();
+        }
 
-        form.addEventListener("reset", () =>
-          requestAnimationFrame(filterCards),
-        );
+        form.addEventListener("submit", (event) => event.preventDefault());
+        form.addEventListener("change", applyFilters);
+        form.addEventListener("reset", () => requestAnimationFrame(() => {
+          form.elements.zajem.focus();
+          applyFilters();
+        }));
 
+        compact.addEventListener("change", fitAdvancedFilters);
+        window.addEventListener("popstate", () => {
+          readAddress();
+          fitAdvancedFilters();
+          filterCards();
+        });
+
+        readAddress();
+        fitAdvancedFilters();
         filterCards();
+        panel.hidden = false;
       })();
     </script>
 
