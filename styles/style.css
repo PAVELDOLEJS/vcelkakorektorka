@@ -627,11 +627,11 @@ footer img { height: 40px; width: auto; }
 }
 
 .citace-blok blockquote p:first-child::before {
-  content: "\201E";
+  content: "\201E\2060";
 }
 
 .citace-blok blockquote p:last-child::after {
-  content: "\201D";
+  content: "\2060\201C";
 }
 
 .citace-blok blockquote p:last-child {
@@ -2966,8 +2966,13 @@ footer img { height: 40px; width: auto; }
   outline-offset: 3px;
 }
 
-.container .nahodny-citat blockquote p:first-child::before { content: "\201E"; }
-.container .nahodny-citat blockquote p:last-child::after { content: "\201D"; }
+.container .nahodny-citat blockquote p:first-child::before {
+  content: "\201E\2060";
+}
+
+.container .nahodny-citat blockquote p:last-child::after {
+  content: "\2060\201C";
+}
 .container .nahodny-citat blockquote p:last-child { margin-bottom: 0; }
 .container .nahodny-citat__zdroj a { color: #8a5f17; font-weight: 600; text-decoration: none; }
 .container .nahodny-citat__zdroj a:hover { text-decoration: underline; }
@@ -3238,4 +3243,10 @@ footer img { height: 40px; width: auto; }
   .page-home .home-blog-invite__subtitle { font-size: 1rem; }
   .page-home .home-blog-invite__intro { line-height: 1.6; }
   .page-home .home-blog-invite__links { gap: 0.75rem 1.3rem; }
+}
+/* Typografická ochrana citátů */
+.citace-blok blockquote p,
+.container .nahodny-citat blockquote p {
+  overflow-wrap: normal;
+  word-break: normal;
 }
