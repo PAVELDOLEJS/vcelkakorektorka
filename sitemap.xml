@@ -8,7 +8,7 @@
   </url>
   <url>
     <loc>https://vcelkakorektorka.cz/blog.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
@@ -585,6 +585,12 @@
   <url>
     <loc>https://vcelkakorektorka.cz/blog/vcelky-a-korektori.html</loc>
     <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://vcelkakorektorka.cz/blog/kdy-nase-usili-vychazi-naprazdno.html</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
